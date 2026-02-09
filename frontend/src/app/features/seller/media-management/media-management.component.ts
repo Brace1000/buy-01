@@ -247,7 +247,7 @@ export class MediaManagementComponent implements OnInit {
       error: (error) => {
         if (error.error && typeof error.error === 'string') {
           // Handle plain text error responses from the backend
-          this.errorMessage = `An unexpected error occurred. Server response: ${error.error}`;
+          this.errorMessage = error.error;
         } else {
           this.errorMessage = error.error?.message || 'Failed to upload image. Check service logs for details.';
         }
