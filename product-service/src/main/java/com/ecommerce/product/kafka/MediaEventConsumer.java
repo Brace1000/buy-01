@@ -21,11 +21,13 @@ public class MediaEventConsumer {
             String mediaId = (String) event.get("mediaId");
             String productId = (String) event.get("productId");
             String url = (String) event.get("url");
+            String uploadedBy = (String) event.get("uploadedBy");
             
             log.info("Received media uploaded event for mediaId: {}, productId: {}", mediaId, productId);
             
-            // Add the image URL to the product
-            productService.addProductImage(productId, null, url);
+            if (productId != null && url != null) {
+                productService.addProductImage(productId, uploadedBy, url);
+            }
             
         } catch (Exception e) {
             log.error("Error processing media uploaded event: {}", e.getMessage(), e);

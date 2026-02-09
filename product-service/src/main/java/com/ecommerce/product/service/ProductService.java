@@ -110,7 +110,8 @@ public class ProductService {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
 
-        if (!product.getSellerId().equals(sellerId)) {
+        // Only validate seller if sellerId is provided (not from Kafka event)
+        if (sellerId != null && !product.getSellerId().equals(sellerId)) {
             throw new UnauthorizedException("You are not authorized to modify this product");
         }
 
